@@ -14,9 +14,9 @@ export function Header() {
             <TrendingUp className="h-3.5 w-3.5" />
             <span className="text-white">Novo relatório: <strong className="text-white">Rentabilidade por m² em SP — Q3 2026</strong></span>
           </div>
-          <Link to="/newsletter" className="rounded-full bg-white/10 px-3 py-1 font-medium text-white transition-colors hover:bg-white/20">
+          <a href="#newsletter" className="rounded-full bg-white/10 px-3 py-1 font-medium text-white transition-colors hover:bg-white/20">
             Baixar grátis →
-          </Link>
+          </a>
         </div>
       </div>
 
