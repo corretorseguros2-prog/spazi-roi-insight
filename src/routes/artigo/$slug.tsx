@@ -6,6 +6,7 @@ import { NewsletterBand } from "@/components/blog/newsletter";
 import { ArticleCard } from "@/components/blog/article-card";
 import { CategoryBadge } from "@/components/blog/category-badge";
 import { AUTHORS, CATEGORIES, getArticleBySlug, getRelatedArticles, type Article } from "@/data/blog";
+import { getLongform } from "@/content";
 import { ChevronRight, Clock, Eye, Facebook, Linkedin, Twitter, Share2 } from "lucide-react";
 
 export const Route = createFileRoute("/artigo/$slug")({
@@ -51,6 +52,7 @@ function ArticlePage() {
   const author = AUTHORS[article.authorSlug];
   const cat = CATEGORIES[article.category];
   const related = getRelatedArticles(article);
+  const lf = getLongform(article.slug);
 
   return (
     <div className="min-h-screen bg-background">
@@ -97,6 +99,73 @@ function ArticlePage() {
 
             <img src={article.image} alt={article.title} className="mt-8 aspect-[16/9] w-full rounded-3xl object-cover" />
 
+            {lf ? (
+              <div className="longform mt-10 max-w-none">
+                <p className="text-lg leading-relaxed text-foreground/85">{lf.lead}</p>
+
+                <nav aria-label="Índice" className="mt-8 rounded-2xl border border-border bg-card p-5">
+                  <h2 className="font-display text-lg font-bold text-foreground">Neste artigo</h2>
+                  <ol className="mt-3 space-y-1.5 text-sm">
+                    {lf.sections.map((s, i) => (
+                      <li key={s.id}>
+                        <a href={`#${s.id}`} className="text-[color:var(--teal)] hover:underline">
+                          {i + 1}. {s.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+
+                {lf.sections.map((s, i) => (
+                  <section key={s.id} id={s.id} className="scroll-mt-24">
+                    <h2 className="mt-10 font-display text-2xl font-bold text-foreground">{s.title}</h2>
+                    <div
+                      className="lf-body mt-3 space-y-4 text-foreground/85"
+                      dangerouslySetInnerHTML={{ __html: s.html }}
+                    />
+                    {i === lf.inlineAfter && (
+                      <figure className="mt-8">
+                        <img
+                          src={lf.inline.src}
+                          alt={lf.inline.alt}
+                          loading="lazy"
+                          className="aspect-[16/9] w-full rounded-3xl object-cover"
+                        />
+                        <figcaption className="mt-2 text-xs text-muted-foreground">{lf.inline.caption}</figcaption>
+                      </figure>
+                    )}
+                  </section>
+                ))}
+
+                <section id="faq" className="scroll-mt-24">
+                  <h2 className="mt-12 font-display text-2xl font-bold text-foreground">Perguntas frequentes</h2>
+                  <div className="mt-4 space-y-3">
+                    {lf.faqs.map((f) => (
+                      <details key={f.q} className="rounded-xl border border-border bg-card p-4">
+                        <summary className="cursor-pointer font-semibold text-foreground">{f.q}</summary>
+                        <p className="mt-2 text-sm text-foreground/80">{f.a}</p>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="mt-12">
+                  <h2 className="font-display text-2xl font-bold text-foreground">Fontes e referências</h2>
+                  <ul className="mt-3 space-y-1.5 text-sm">
+                    {lf.sources.map((s) => (
+                      <li key={s.href}>
+                        <a href={s.href} target="_blank" rel="noopener" className="text-[color:var(--teal)] hover:underline">
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 rounded-xl border border-border bg-muted/40 p-4 text-xs text-muted-foreground">
+                    {lf.disclaimer}
+                  </p>
+                </section>
+              </div>
+            ) : (
             <div className="prose prose-neutral mt-10 max-w-none dark:prose-invert">
               <p className="text-lg leading-relaxed text-foreground/85">
                 Este relatório reúne dados reais de operações fechadas nos últimos 24 meses. Os números apresentados
@@ -120,6 +189,7 @@ function ArticlePage() {
                 — publicado em nossa coluna especializada — reduz esses três riscos em conjunto abaixo de 6%.
               </p>
             </div>
+            )}
 
             <div className="mt-10 flex flex-wrap gap-2">
               {article.tags.map((t: string) => (

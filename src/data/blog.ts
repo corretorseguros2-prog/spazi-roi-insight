@@ -10,6 +10,8 @@ import imgDeal from "@/assets/img-deal.jpg";
 import authorAnastasia from "@/assets/author-anastasia.jpg";
 import authorMarco from "@/assets/author-marco.jpg";
 import authorRicardo from "@/assets/author-ricardo.jpg";
+import artSalaCover from "@/assets/art-sala-comercial-cover.jpg";
+import artGarantiaCover from "@/assets/art-garantia-locaticia-cover.jpg";
 
 export type CategorySlug = "roi" | "medicos" | "holding" | "due-diligence" | "cases";
 
@@ -93,6 +95,33 @@ export type Article = {
 };
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "sala-comercial-para-investimento-roi-cap-rate-yield",
+    title: "Sala comercial para investimento: como calcular ROI, cap rate e yield antes de comprar",
+    excerpt:
+      "Guia completo com fórmulas abertas e simulação passo a passo: receita potencial, vacância, NOI, cap rate, yield líquido, tributação e teste de estresse.",
+    category: "roi",
+    authorSlug: "anastasia",
+    date: "19 Jul 2026",
+    readMinutes: 14,
+    views: 3120,
+    image: artSalaCover,
+    tags: ["ROI", "cap rate", "yield", "sala comercial", "due diligence"],
+    featured: true,
+  },
+  {
+    slug: "garantia-locaticia-locacao-comercial",
+    title: "Garantia locatícia na locação comercial: fiança, seguro fiança, caução e capitalização",
+    excerpt:
+      "Comparativo completo das garantias da locação não residencial — custo, cobertura, velocidade de execução e impacto direto na rentabilidade do investidor.",
+    category: "due-diligence",
+    authorSlug: "ricardo",
+    date: "19 Jul 2026",
+    readMinutes: 13,
+    views: 2740,
+    image: artGarantiaCover,
+    tags: ["garantia locatícia", "seguro fiança", "Lei do Inquilinato", "contrato"],
+  },
   {
     slug: "espacos-comerciais-1-2-porcento-ao-mes",
     title: "Como espaços comerciais em Pinheiros pagam 1,2% ao mês — sem vacância",
