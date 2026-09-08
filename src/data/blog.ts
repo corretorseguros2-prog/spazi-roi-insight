@@ -98,6 +98,33 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "holding-imobiliaria-tributacao-aluguel-comercial",
+    title: "Holding imobiliária e tributação de aluguel comercial: pessoa física ou jurídica?",
+    excerpt:
+      "Comparativo aberto entre carnê-leão na pessoa física e lucro presumido na holding: custos de estrutura, ITBI na integralização, sucessão e impacto real na renda líquida.",
+    category: "holding",
+    authorSlug: "marco",
+    date: "07 Set 2026",
+    readMinutes: 15,
+    views: 1840,
+    image: artHoldingCover,
+    tags: ["holding", "tributação", "planejamento tributário", "aluguel comercial", "sucessão"],
+    featured: true,
+  },
+  {
+    slug: "sala-medica-consultorio-investimento",
+    title: "Sala médica para investimento: como avaliar consultórios e clínicas para renda",
+    excerpt:
+      "Demanda, infraestrutura exigida, cap rate, contratos longos, vacância e due diligence do inquilino — o método para avaliar consultórios e clínicas antes de comprar.",
+    category: "medicos",
+    authorSlug: "anastasia",
+    date: "07 Set 2026",
+    readMinutes: 14,
+    views: 1620,
+    image: artSalaMedicaCover,
+    tags: ["sala médica", "consultório", "cap rate", "due diligence", "locação comercial"],
+  },
+  {
     slug: "sala-comercial-para-investimento-roi-cap-rate-yield",
     title: "Sala comercial para investimento: como calcular ROI, cap rate e yield antes de comprar",
     excerpt:
