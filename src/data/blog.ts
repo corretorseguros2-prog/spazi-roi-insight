@@ -12,6 +12,8 @@ import authorMarco from "@/assets/author-marco.jpg";
 import authorRicardo from "@/assets/author-ricardo.jpg";
 import artSalaCover from "@/assets/art-sala-comercial-cover.jpg";
 import artGarantiaCover from "@/assets/art-garantia-locaticia-cover.jpg";
+import artHoldingCover from "@/assets/art-holding-tributacao-cover.jpg";
+import artSalaMedicaCover from "@/assets/art-sala-medica-cover.jpg";
 
 export type CategorySlug = "roi" | "medicos" | "holding" | "due-diligence" | "cases";
 
