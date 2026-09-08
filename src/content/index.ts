@@ -1,10 +1,14 @@
 import { salaComercialParaInvestimento } from "./sala-comercial-para-investimento";
 import { garantiaLocaticiaLocacaoComercial } from "./garantia-locaticia-locacao-comercial";
+import { holdingImobiliariaTributacaoAluguelComercial } from "./holding-imobiliaria-tributacao-aluguel-comercial";
+import { salaMedicaConsultorioInvestimento } from "./sala-medica-consultorio-investimento";
 import type { Longform } from "./types";
 
 export const LONGFORM: Record<string, Longform> = {
   [salaComercialParaInvestimento.slug]: salaComercialParaInvestimento,
   [garantiaLocaticiaLocacaoComercial.slug]: garantiaLocaticiaLocacaoComercial,
+  [holdingImobiliariaTributacaoAluguelComercial.slug]: holdingImobiliariaTributacaoAluguelComercial,
+  [salaMedicaConsultorioInvestimento.slug]: salaMedicaConsultorioInvestimento,
 };
 
 export function getLongform(slug: string): Longform | undefined {
