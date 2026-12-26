@@ -10,14 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArtigoSlugRouteImport } from './routes/artigo/$slug'
+import { Route as CategoriaSlugRouteImport } from './routes/categoria/$slug'
 import { Route as GlossaryIndexRouteImport } from './routes/glossary/index'
 import { Route as GlossaryWhatIsTermRouteImport } from './routes/glossary/what-is-$term'
-import { Route as CategoriaSlugRouteImport } from './routes/categoria/$slug'
-import { Route as ArtigoSlugRouteImport } from './routes/artigo/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtigoSlugRoute = ArtigoSlugRouteImport.update({
+  id: '/artigo/$slug',
+  path: '/artigo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
+  id: '/categoria/$slug',
+  path: '/categoria/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlossaryIndexRoute = GlossaryIndexRouteImport.update({
@@ -28,16 +38,6 @@ const GlossaryIndexRoute = GlossaryIndexRouteImport.update({
 const GlossaryWhatIsTermRoute = GlossaryWhatIsTermRouteImport.update({
   id: '/glossary/what-is-$term',
   path: '/glossary/what-is-$term',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
-  id: '/categoria/$slug',
-  path: '/categoria/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArtigoSlugRoute = ArtigoSlugRouteImport.update({
-  id: '/artigo/$slug',
-  path: '/artigo/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -104,6 +104,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/artigo/$slug': {
+      id: '/artigo/$slug'
+      path: '/artigo/$slug'
+      fullPath: '/artigo/$slug'
+      preLoaderRoute: typeof ArtigoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categoria/$slug': {
+      id: '/categoria/$slug'
+      path: '/categoria/$slug'
+      fullPath: '/categoria/$slug'
+      preLoaderRoute: typeof CategoriaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/glossary/': {
       id: '/glossary/'
       path: '/glossary'
@@ -116,20 +130,6 @@ declare module '@tanstack/react-router' {
       path: '/glossary/what-is-$term'
       fullPath: '/glossary/what-is-$term'
       preLoaderRoute: typeof GlossaryWhatIsTermRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/categoria/$slug': {
-      id: '/categoria/$slug'
-      path: '/categoria/$slug'
-      fullPath: '/categoria/$slug'
-      preLoaderRoute: typeof CategoriaSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/artigo/$slug': {
-      id: '/artigo/$slug'
-      path: '/artigo/$slug'
-      fullPath: '/artigo/$slug'
-      preLoaderRoute: typeof ArtigoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

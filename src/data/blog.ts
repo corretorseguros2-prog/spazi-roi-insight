@@ -14,8 +14,10 @@ import artSalaCover from "@/assets/art-sala-comercial-cover.jpg";
 import artGarantiaCover from "@/assets/art-garantia-locaticia-cover.jpg";
 import artHoldingCover from "@/assets/art-holding-tributacao-cover.jpg";
 import artSalaMedicaCover from "@/assets/art-sala-medica-cover.jpg";
+import artGalpaoLogisticoCover from "@/assets/art-galpao-logistico-cover.jpg";
+import artAvaliacaoImovelCover from "@/assets/art-avaliacao-imovel-cover.jpg";
 
-export type CategorySlug = "roi" | "medicos" | "holding" | "due-diligence" | "cases";
+export type CategorySlug = "roi" | "medicos" | "holding" | "due-diligence" | "cases" | "galpoes" | "avaliacao";
 
 export const CATEGORIES: Record<CategorySlug, { name: string; short: string; color: string; description: string }> = {
   roi: {
@@ -47,6 +49,18 @@ export const CATEGORIES: Record<CategorySlug, { name: string; short: string; col
     short: "Cases",
     color: "#166534",
     description: "Casos reais documentados, depoimentos de investidores e provas sociais.",
+  },
+  galpoes: {
+    name: "Galpões",
+    short: "Galpões",
+    color: "#475569",
+    description: "Galpões logísticos, imóveis industriais e contratos de longo prazo para geração de renda.",
+  },
+  avaliacao: {
+    name: "Avaliação",
+    short: "Avaliação",
+    color: "#4f46e5",
+    description: "Métodos, laudos e indicadores para descobrir quanto vale um imóvel comercial.",
   },
 };
 
@@ -97,6 +111,33 @@ export type Article = {
 };
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "galpao-logistico-investimento-renda",
+    title: "Galpão logístico para investimento: cap rate, contratos atípicos e riscos reais",
+    excerpt:
+      "Como avaliar galpão logístico para renda: cap rate, built to suit, locação atípica, localização, vacância, CAPEX e liquidez de saída.",
+    category: "galpoes",
+    authorSlug: "ricardo",
+    date: "26 Dez 2026",
+    readMinutes: 16,
+    views: 0,
+    image: artGalpaoLogisticoCover,
+    tags: ["galpão logístico", "cap rate", "built-to-suit", "locação atípica", "due diligence"],
+    featured: true,
+  },
+  {
+    slug: "avaliacao-imovel-comercial-quanto-vale",
+    title: "Avaliação de imóvel comercial: como descobrir quanto vale antes de comprar ou vender",
+    excerpt:
+      "Métodos comparativo, da renda e do custo, laudo NBR 14653, cap rate implícito e os erros que distorcem o preço de um imóvel comercial.",
+    category: "avaliacao",
+    authorSlug: "anastasia",
+    date: "26 Dez 2026",
+    readMinutes: 15,
+    views: 0,
+    image: artAvaliacaoImovelCover,
+    tags: ["avaliação imobiliária", "cap rate", "NBR 14653", "método da renda", "due diligence"],
+  },
   {
     slug: "holding-imobiliaria-tributacao-aluguel-comercial",
     title: "Holding imobiliária e tributação de aluguel comercial: pessoa física ou jurídica?",

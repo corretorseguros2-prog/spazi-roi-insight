@@ -17,6 +17,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "spazi.info — Investir em imóveis comerciais com ROI acima de 12% a.a." },
       { property: "og:description", content: "Análises de ROI, salas médicas, holding patrimonial e cases reais para investidores em espaços comerciais no Brasil." },
       { property: "og:url", content: "/" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -42,7 +44,7 @@ function Index() {
           <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
             <Link to="/artigo/$slug" params={{ slug: featured.slug }} className="group relative overflow-hidden rounded-3xl bg-card">
               <div className="relative aspect-[16/10] overflow-hidden">
-                <img src={featured.image} alt={featured.title} width={1600} height={900} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={featured.image} alt={featured.title} width={1600} height={900} fetchPriority="high" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-8 text-white">
