@@ -13,7 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArtigoSlugRouteImport } from './routes/artigo/$slug'
 import { Route as CategoriaSlugRouteImport } from './routes/categoria/$slug'
 import { Route as GlossaryIndexRouteImport } from './routes/glossary/index'
-import { Route as GlossaryWhatIsTermRouteImport } from './routes/glossary/what-is-$term'
+import { Route as GlossaryWhatIsChar123termChar125RouteImport } from './routes/glossary/what-is-{$term}'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,24 +35,25 @@ const GlossaryIndexRoute = GlossaryIndexRouteImport.update({
   path: '/glossary/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GlossaryWhatIsTermRoute = GlossaryWhatIsTermRouteImport.update({
-  id: '/glossary/what-is-$term',
-  path: '/glossary/what-is-$term',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const GlossaryWhatIsChar123termChar125Route =
+  GlossaryWhatIsChar123termChar125RouteImport.update({
+    id: '/glossary/what-is-{$term}',
+    path: '/glossary/what-is-{$term}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/artigo/$slug': typeof ArtigoSlugRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
-  '/glossary/what-is-$term': typeof GlossaryWhatIsTermRoute
+  '/glossary/what-is-{$term}': typeof GlossaryWhatIsChar123termChar125Route
   '/glossary/': typeof GlossaryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/artigo/$slug': typeof ArtigoSlugRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
-  '/glossary/what-is-$term': typeof GlossaryWhatIsTermRoute
+  '/glossary/what-is-{$term}': typeof GlossaryWhatIsChar123termChar125Route
   '/glossary': typeof GlossaryIndexRoute
 }
 export interface FileRoutesById {
@@ -60,7 +61,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/artigo/$slug': typeof ArtigoSlugRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
-  '/glossary/what-is-$term': typeof GlossaryWhatIsTermRoute
+  '/glossary/what-is-{$term}': typeof GlossaryWhatIsChar123termChar125Route
   '/glossary/': typeof GlossaryIndexRoute
 }
 export interface FileRouteTypes {
@@ -69,21 +70,21 @@ export interface FileRouteTypes {
     | '/'
     | '/artigo/$slug'
     | '/categoria/$slug'
-    | '/glossary/what-is-$term'
+    | '/glossary/what-is-{$term}'
     | '/glossary/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/artigo/$slug'
     | '/categoria/$slug'
-    | '/glossary/what-is-$term'
+    | '/glossary/what-is-{$term}'
     | '/glossary'
   id:
     | '__root__'
     | '/'
     | '/artigo/$slug'
     | '/categoria/$slug'
-    | '/glossary/what-is-$term'
+    | '/glossary/what-is-{$term}'
     | '/glossary/'
   fileRoutesById: FileRoutesById
 }
@@ -91,7 +92,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArtigoSlugRoute: typeof ArtigoSlugRoute
   CategoriaSlugRoute: typeof CategoriaSlugRoute
-  GlossaryWhatIsTermRoute: typeof GlossaryWhatIsTermRoute
+  GlossaryWhatIsChar123termChar125Route: typeof GlossaryWhatIsChar123termChar125Route
   GlossaryIndexRoute: typeof GlossaryIndexRoute
 }
 
@@ -125,11 +126,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GlossaryIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/glossary/what-is-$term': {
-      id: '/glossary/what-is-$term'
-      path: '/glossary/what-is-$term'
-      fullPath: '/glossary/what-is-$term'
-      preLoaderRoute: typeof GlossaryWhatIsTermRouteImport
+    '/glossary/what-is-{$term}': {
+      id: '/glossary/what-is-{$term}'
+      path: '/glossary/what-is-{$term}'
+      fullPath: '/glossary/what-is-{$term}'
+      preLoaderRoute: typeof GlossaryWhatIsChar123termChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -139,7 +140,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArtigoSlugRoute: ArtigoSlugRoute,
   CategoriaSlugRoute: CategoriaSlugRoute,
-  GlossaryWhatIsTermRoute: GlossaryWhatIsTermRoute,
+  GlossaryWhatIsChar123termChar125Route: GlossaryWhatIsChar123termChar125Route,
   GlossaryIndexRoute: GlossaryIndexRoute,
 }
 export const routeTree = rootRouteImport

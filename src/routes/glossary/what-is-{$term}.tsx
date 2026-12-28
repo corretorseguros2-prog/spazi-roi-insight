@@ -11,7 +11,7 @@ import {
 } from "@/data/glossary";
 import { buildTermContent } from "@/lib/glossary-content";
 
-export const Route = createFileRoute("/glossary/what-is-$term")({
+export const Route = createFileRoute("/glossary/what-is-{$term}")({
   loader: ({ params }) => {
     const term = getTermBySlug(params.term);
     if (!term) throw notFound();
@@ -256,7 +256,7 @@ function TermPage() {
                     return (
                       <Link
                         key={r.slug}
-                        to="/glossary/what-is-$term"
+                        to="/glossary/what-is-{$term}"
                         params={{ term: r.slug }}
                         className="group rounded-xl border border-border bg-card p-4 transition-colors hover:border-[color:var(--teal)]"
                       >
@@ -297,7 +297,7 @@ function TermPage() {
                   {catSiblings.map((s) => (
                     <li key={s.slug}>
                       <Link
-                        to="/glossary/what-is-$term"
+                        to="/glossary/what-is-{$term}"
                         params={{ term: s.slug }}
                         className="text-foreground/85 transition-colors hover:text-[color:var(--teal)]"
                       >

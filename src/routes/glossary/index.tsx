@@ -212,7 +212,7 @@ function GlossaryHub() {
                   return (
                     <li key={t.slug}>
                       <Link
-                        to="/glossary/what-is-$term"
+                        to="/glossary/what-is-{$term}"
                         params={{ term: t.slug }}
                         className="group flex h-full flex-col rounded-xl border border-border bg-card p-4 transition-colors hover:border-[color:var(--teal)]"
                       >

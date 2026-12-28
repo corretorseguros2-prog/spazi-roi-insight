@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Clonar o repositorio
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Configurar Node.js 20
+      - name: Configurar Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Instalar dependencias
         run: npm install
@@ -23,8 +23,15 @@ jobs:
       - name: Build do projeto
         run: npm run build
 
-      - name: Mostrar arquivos gerados
-        run: ls -la dist/
+      - name: Validar arquivos publicos
+        run: |
+          test -f dist/client/index.html
+          test -f dist/client/artigo/galpao-logistico-investimento-renda/index.html
+          test -f dist/client/artigo/avaliacao-imovel-comercial-quanto-vale/index.html
+          html_count="$(find dist/client -type f -name '*.html' | wc -l)"
+          echo "Paginas HTML geradas: $html_count"
+          test "$html_count" -ge 230
+          ls -la dist/client/
 
       - name: Deploy FTP para Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
@@ -33,7 +40,7 @@ jobs:
           port: 21
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
-          local-dir: ./dist/
+          local-dir: ./dist/client/
           server-dir: /
           dangerous-clean-slate: true
           dry-run: false
