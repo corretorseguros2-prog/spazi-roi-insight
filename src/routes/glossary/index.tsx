@@ -125,11 +125,13 @@ function GlossaryHub() {
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
+                aria-label="Buscar termos do glossário"
                 placeholder="Buscar termos — ex.: cap rate, NNN, holding…"
                 className="w-full rounded-full border border-border bg-background py-3 pl-11 pr-5 text-sm outline-none focus:border-[color:var(--teal)]"
               />
             </div>
             <select
+              aria-label="Filtrar por categoria"
               value={cat}
               onChange={(e) => setCat(e.target.value as GlossaryCategory | "all")}
               className="rounded-full border border-border bg-background px-5 py-3 text-sm outline-none focus:border-[color:var(--teal)]"

@@ -80,12 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "spazi.info — Investir em imóveis comerciais com ROI acima de 12% a.a." },
       { name: "description", content: "Análises de ROI, salas médicas, holding patrimonial e cases reais para investidores em espaços comerciais no Brasil." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "spazi.info" },
       { property: "og:title", content: "spazi.info — Investir em imóveis comerciais com ROI acima de 12% a.a." },
       { property: "og:description", content: "Análises de ROI, salas médicas, holding patrimonial e cases reais para investidores em espaços comerciais no Brasil." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "spazi.info — Investir em imóveis comerciais com ROI acima de 12% a.a." },
       { name: "twitter:description", content: "Análises de ROI, salas médicas, holding patrimonial e cases reais para investidores em espaços comerciais no Brasil." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/bb02355b-1a4d-4039-974a-383e2304b7af/id-preview-1017efe6--b354ee84-a3e9-4223-993d-6d412908586a.lovable.app-1784509514439.png" },
@@ -102,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -113,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>

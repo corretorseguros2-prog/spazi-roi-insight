@@ -20,9 +20,9 @@ export function ArticleCard({ article, variant = "default" }: { article: Article
           className="h-16 w-20 shrink-0 rounded-lg object-cover"
         />
         <div className="min-w-0">
-          <h4 className="line-clamp-2 text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
             {article.title}
-          </h4>
+          </h3>
           <p className="mt-1 text-xs text-muted-foreground">{article.date}</p>
         </div>
       </Link>

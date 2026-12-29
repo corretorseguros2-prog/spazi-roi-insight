@@ -21,7 +21,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h5 className="mb-4 text-sm font-bold uppercase tracking-wider text-foreground">Trending Categories</h5>
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-foreground">Trending Categories</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
             {(Object.keys(CATEGORIES) as CategorySlug[]).map((k) => (
               <li key={k}>
@@ -34,7 +34,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h5 className="mb-4 text-sm font-bold uppercase tracking-wider text-foreground">Latest Posts</h5>
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-foreground">Latest Posts</h2>
           <ul className="space-y-3 text-sm">
             {latest.map((a) => (
               <li key={a.slug}>
@@ -48,7 +48,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h5 className="mb-4 text-sm font-bold uppercase tracking-wider text-foreground">Sitemap</h5>
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-foreground">Sitemap</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/glossary">Glossário</Link></li>

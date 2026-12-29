@@ -12,7 +12,7 @@ export function BlogSidebar() {
   return (
     <aside className="space-y-6">
       <div className="rounded-2xl border border-border bg-card p-5">
-        <h4 className="mb-3 text-sm font-bold text-foreground">Buscar</h4>
+        <h2 className="mb-3 text-sm font-bold text-foreground">Buscar</h2>
         <form
           onSubmit={(e) => { e.preventDefault(); if (q) window.location.href = `/busca?q=${encodeURIComponent(q)}`; }}
           className="flex gap-2"
@@ -20,17 +20,18 @@ export function BlogSidebar() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            aria-label="Buscar artigos"
             placeholder="Buscar artigos, tags..."
             className="flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-[color:var(--teal)]"
           />
-          <button className="grid h-9 w-9 place-items-center rounded-lg bg-[color:var(--teal)] text-primary-foreground transition-opacity hover:opacity-90">
+          <button aria-label="Buscar" className="grid h-9 w-9 place-items-center rounded-lg bg-[color:var(--teal)] text-primary-foreground transition-opacity hover:opacity-90">
             <Search className="h-4 w-4" />
           </button>
         </form>
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-5">
-        <h4 className="mb-3 text-sm font-bold text-foreground">Navegar por Categoria</h4>
+        <h2 className="mb-3 text-sm font-bold text-foreground">Navegar por Categoria</h2>
         <ul className="space-y-2">
           {(Object.keys(CATEGORIES) as CategorySlug[]).map((k) => {
             const c = CATEGORIES[k];
@@ -57,7 +58,7 @@ export function BlogSidebar() {
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-5">
-        <h4 className="mb-3 text-sm font-bold text-foreground">Nossos Autores</h4>
+        <h2 className="mb-3 text-sm font-bold text-foreground">Nossos Autores</h2>
         <ul className="space-y-3">
           {Object.values(AUTHORS).map((a) => (
             <li key={a.slug} className="flex items-center gap-3">
@@ -66,7 +67,7 @@ export function BlogSidebar() {
                 <div className="truncate text-sm font-semibold text-foreground">{a.name}</div>
                 <div className="truncate text-xs text-muted-foreground">{a.role}</div>
               </div>
-              <button className="grid h-7 w-7 place-items-center rounded-full bg-[color:var(--teal-soft)] text-[color:var(--teal)] transition-colors hover:bg-[color:var(--teal)] hover:text-primary-foreground">
+              <button aria-label={`Sobre ${a.name}`} className="grid h-7 w-7 place-items-center rounded-full bg-[color:var(--teal-soft)] text-[color:var(--teal)] transition-colors hover:bg-[color:var(--teal)] hover:text-primary-foreground">
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
             </li>
@@ -75,7 +76,7 @@ export function BlogSidebar() {
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-5">
-        <h4 className="mb-3 text-sm font-bold text-foreground">Nossas Tags</h4>
+        <h2 className="mb-3 text-sm font-bold text-foreground">Nossas Tags</h2>
         <div className="flex flex-wrap gap-2">
           {TAGS.map((t) => (
             <span key={t} className="cursor-pointer rounded-full border border-border bg-background px-3 py-1 text-xs text-foreground/80 transition-colors hover:border-[color:var(--teal)] hover:text-[color:var(--teal)]">
@@ -86,7 +87,7 @@ export function BlogSidebar() {
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-5">
-        <h4 className="mb-3 text-sm font-bold text-foreground">Siga-nos</h4>
+        <h2 className="mb-3 text-sm font-bold text-foreground">Siga-nos</h2>
         <div className="flex gap-2">
           {[Facebook, Instagram, Twitter, Linkedin, Youtube].map((Icon, i) => (
             <a key={i} href="#" aria-label="rede social" className="grid h-9 w-9 place-items-center rounded-full bg-[color:var(--teal-soft)] text-[color:var(--teal)] transition-colors hover:bg-[color:var(--teal)] hover:text-primary-foreground">
@@ -97,7 +98,7 @@ export function BlogSidebar() {
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-5">
-        <h4 className="mb-1 text-sm font-bold text-foreground">Inscreva-se</h4>
+        <h2 className="mb-1 text-sm font-bold text-foreground">Inscreva-se</h2>
         <p className="mb-3 text-xs text-muted-foreground">Receba as análises semanais de ROI direto no seu e-mail.</p>
         <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
           <input

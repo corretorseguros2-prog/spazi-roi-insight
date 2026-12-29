@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spazi-roi-insight.lovable.app/sitemap.xml

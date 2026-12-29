@@ -15,15 +15,30 @@ export const Route = createFileRoute("/categoria/$slug")({
   head: ({ params }) => {
     const cat = CATEGORIES[params.slug as CategorySlug];
     if (!cat) return { meta: [{ title: "Categoria — spazi.info" }] };
+    const url = `https://spazi-roi-insight.lovable.app/categoria/${params.slug}`;
     return {
       meta: [
         { title: `${cat.name} — spazi.info` },
         { name: "description", content: cat.description },
         { property: "og:title", content: `${cat.name} — spazi.info` },
         { property: "og:description", content: cat.description },
-        { property: "og:url", content: `/categoria/${params.slug}` },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: `/categoria/${params.slug}` }],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://spazi-roi-insight.lovable.app/" },
+            { "@type": "ListItem", position: 2, name: "Categorias", item: url },
+            { "@type": "ListItem", position: 3, name: cat.name, item: url },
+          ],
+        }),
+      }],
     };
   },
   component: CategoryPage,

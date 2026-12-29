@@ -9,6 +9,19 @@ import { AUTHORS, CATEGORIES, getArticleBySlug, getRelatedArticles, type Article
 import { getLongform } from "@/content";
 import { ChevronRight, Clock, Eye, Facebook, Linkedin, Twitter, Share2 } from "lucide-react";
 
+const SITE_URL = "https://spazi-roi-insight.lovable.app";
+const MONTHS: Record<string, string> = {
+  Jan: "01", Fev: "02", Mar: "03", Abr: "04", Mai: "05", Jun: "06",
+  Jul: "07", Ago: "08", Set: "09", Out: "10", Nov: "11", Dez: "12",
+};
+
+function toIsoDate(value: string): string | undefined {
+  const [day, month, year] = value.split(" ");
+  const monthNumber = month ? MONTHS[month] : undefined;
+  if (!day || !monthNumber || !year) return undefined;
+  return `${year}-${monthNumber}-${day.padStart(2, "0")}`;
+}
+
 export const Route = createFileRoute("/artigo/$slug")({
   loader: ({ params }) => {
     const article = getArticleBySlug(params.slug);
@@ -18,6 +31,55 @@ export const Route = createFileRoute("/artigo/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Artigo — spazi.info" }, { name: "robots", content: "noindex" }] };
     const { article } = loaderData;
+    const author = AUTHORS[article.authorSlug];
+    const category = CATEGORIES[article.category];
+    const longform = getLongform(article.slug);
+    const url = `${SITE_URL}/artigo/${article.slug}`;
+    const image = new URL(article.image, SITE_URL).toString();
+    const publishedDate = toIsoDate(article.date);
+    const scripts = [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.excerpt,
+          ...(publishedDate ? { datePublished: publishedDate } : {}),
+          author: { "@type": "Person", name: author.name },
+          publisher: { "@type": "Organization", name: "spazi.info" },
+          image: [image],
+          mainEntityOfPage: { "@type": "WebPage", "@id": url },
+          inLanguage: "pt-BR",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: category.name, item: `${SITE_URL}/categoria/${article.category}` },
+            { "@type": "ListItem", position: 3, name: article.title, item: url },
+          ],
+        }),
+      },
+    ];
+    if (longform && longform.faqs.length > 0) {
+      scripts.push({
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: longform.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.q,
+            acceptedAnswer: { "@type": "Answer", text: faq.a },
+          })),
+        }),
+      });
+    }
     return {
       meta: [
         { title: `${article.title} — spazi.info` },
@@ -25,20 +87,15 @@ export const Route = createFileRoute("/artigo/$slug")({
         { property: "og:title", content: article.title },
         { property: "og:description", content: article.excerpt },
         { property: "og:type", content: "article" },
-        { property: "og:image", content: article.image },
-        { property: "og:url", content: `/artigo/${article.slug}` },
+        { property: "og:image", content: image },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: article.title },
+        { name: "twitter:description", content: article.excerpt },
+        { name: "twitter:image", content: image },
       ],
-      links: [{ rel: "canonical", href: `/artigo/${article.slug}` }],
-      scripts: [{
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: article.title,
-          description: article.excerpt,
-          datePublished: article.date,
-        }),
-      }],
+      links: [{ rel: "canonical", href: url }],
+      scripts,
     };
   },
   component: ArticlePage,

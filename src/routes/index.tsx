@@ -12,15 +12,10 @@ import { ARTICLES, AUTHORS } from "@/data/blog";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "spazi.info — Investir em imóveis comerciais com ROI acima de 12% a.a." },
-      { name: "description", content: "Análises de ROI, salas médicas, holding patrimonial e cases reais para investidores em espaços comerciais no Brasil." },
-      { property: "og:title", content: "spazi.info — Investir em imóveis comerciais com ROI acima de 12% a.a." },
-      { property: "og:description", content: "Análises de ROI, salas médicas, holding patrimonial e cases reais para investidores em espaços comerciais no Brasil." },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://spazi-roi-insight.lovable.app/" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://spazi-roi-insight.lovable.app/" }],
   }),
   component: Index,
 });
@@ -37,6 +32,7 @@ function Index() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
+      <h1 className="sr-only">spazi.info — Investimentos em imóveis comerciais para renda</h1>
 
       {/* HERO */}
       <section className="border-b border-border bg-[color:var(--cream)]">
@@ -49,9 +45,9 @@ function Index() {
               </div>
               <div className="absolute inset-x-0 bottom-0 p-8 text-white">
                 <CategoryBadge category={featured.category} size="md" />
-                <h1 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+                <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
                   {featured.title}
-                </h1>
+                </h2>
                 <div className="mt-4 flex items-center gap-3 text-sm text-white/90">
                   <img src={featuredAuthor.avatar} alt={featuredAuthor.name} className="h-8 w-8 rounded-full object-cover ring-2 ring-white/40" />
                   <span className="font-medium">{featuredAuthor.name}</span>
@@ -105,15 +101,15 @@ function Index() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                   <CategoryBadge category={a.category} />
-                  <h4 className="mt-2 line-clamp-3 text-sm font-bold leading-snug">{a.title}</h4>
+                  <h3 className="mt-2 line-clamp-3 text-sm font-bold leading-snug">{a.title}</h3>
                   <div className="mt-1 text-[10px] opacity-80">{a.date}</div>
                 </div>
               </Link>
             ))}
           </div>
           <div className="mt-6 flex items-center justify-center gap-2">
-            <button className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card text-foreground/70 transition-colors hover:bg-accent"><ChevronLeft className="h-4 w-4" /></button>
-            <button className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card text-foreground/70 transition-colors hover:bg-accent"><ChevronRight className="h-4 w-4" /></button>
+            <button aria-label="Leituras anteriores" className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card text-foreground/70 transition-colors hover:bg-accent"><ChevronLeft className="h-4 w-4" /></button>
+            <button aria-label="Próximas leituras" className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card text-foreground/70 transition-colors hover:bg-accent"><ChevronRight className="h-4 w-4" /></button>
           </div>
         </div>
       </section>
